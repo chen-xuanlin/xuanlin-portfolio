@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="가톨릭대학교 경영학 전공 CHEN XUANLIN의 포트폴리오. 플랫폼 비교, DJI 국제경영 분석, 생산관리 과제와 한국 대학원 진학 계획을 소개합니다.">
+  <meta name="theme-color" content="#f5f8fc">
+  <title>CHEN XUANLIN | 경영학 학습 포트폴리오</title>
+  <style>
+    :root { --bg:#f5f8fc; --white:#fff; --ink:#24374c; --muted:#637488; --blue:#3266a5; --pale:#e9f1fc; --line:#dce5ef; --soft:#edf2f7; --round:20px; }
+    * { box-sizing:border-box; }
+    html { scroll-padding-top:100px; }
+    body { margin:0; font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif; font-size:16px; line-height:1.8; color:var(--ink); background:var(--bg); word-break:keep-all; overflow-wrap:anywhere; }
+    body.modal-open { overflow:hidden; }
+    button { font:inherit; cursor:pointer; }
+    a { color:inherit; text-decoration:none; }
+    button,a { -webkit-tap-highlight-color:transparent; }
+    a:focus-visible,button:focus-visible { outline:3px solid #dc972e; outline-offset:5px; }
+    h1,h2,h3,p { margin:0; }
+    h1,h2,h3 { line-height:1.35; letter-spacing:-.045em; }
+    .container { width:min(1120px,calc(100% - 56px)); margin-inline:auto; }
+    .skip { position:fixed; top:12px; left:12px; z-index:100; background:var(--ink); color:white; padding:10px 18px; border-radius:8px; transform:translateY(-180%); }
+    .skip:focus { transform:none; }
+    header { position:sticky; top:0; z-index:20; background:var(--white); border-bottom:1px solid var(--line); }
+    .navigation { display:flex; align-items:center; justify-content:space-between; gap:24px; min-height:80px; }
+    .brand { font-size:1.05rem; font-weight:850; letter-spacing:.03em; white-space:nowrap; }
+    .brand span { color:var(--blue); }
+    .nav-links { display:flex; flex-wrap:wrap; align-items:center; gap:10px 25px; list-style:none; margin:0; padding:0; font-size:.88rem; color:#506278; font-weight:700; }
+    .nav-links a { display:block; padding-block:8px; }
+    .nav-links a:hover { color:var(--blue); }
+    .hero { display:grid; grid-template-columns:1.2fr .8fr; align-items:center; gap:65px; min-height:600px; padding-block:78px; }
+    .eyebrow { color:var(--blue); font-size:.82rem; font-weight:800; letter-spacing:.08em; }
+    h1 { margin-block:18px 23px; font-size:clamp(2.4rem,4.7vw,4rem); letter-spacing:-.05em; }
+    .hero-copy { max-width:590px; color:var(--muted); font-size:1.05rem; }
+    .buttons { display:flex; flex-wrap:wrap; gap:11px; margin-top:30px; }
+    .button { display:inline-flex; justify-content:center; align-items:center; min-height:48px; padding:11px 21px; border:1px solid var(--blue); border-radius:10px; background:var(--blue); color:var(--white); font-size:.94rem; font-weight:750; }
+    .button.secondary { background:transparent; color:var(--blue); }
+    .button:hover { background:#275387; color:white; }
+    .hero-note { margin-top:24px; color:var(--muted); font-size:.87rem; }
+    .profile { background:var(--white); border:1px solid var(--line); border-radius:26px; padding:32px; box-shadow:0 12px 40px #263d5510; }
+    .initials { width:68px; height:68px; display:grid; place-items:center; background:var(--pale); color:var(--blue); border-radius:19px; font-size:1.35rem; font-weight:850; letter-spacing:.03em; margin-bottom:23px; }
+    .profile h2 { font-size:1.45rem; letter-spacing:0; }
+    .profile > p { color:var(--muted); font-size:.9rem; margin-top:5px; }
+    .profile dl { margin:26px 0 0; }
+    .profile dl div { display:grid; grid-template-columns:65px 1fr; gap:16px; border-top:1px solid var(--line); padding-block:13px; }
+    .profile dt { color:var(--muted); font-size:.86rem; }
+    .profile dd { margin:0; font-size:.9rem; font-weight:700; }
+    .section { padding-block:77px; border-top:1px solid var(--line); }
+    .heading { margin-bottom:33px; }
+    .heading h2 { margin-top:10px; font-size:clamp(1.8rem,3vw,2.45rem); }
+    .heading > p:last-child { color:var(--muted); max-width:650px; margin-top:15px; font-size:.97rem; }
+    .about { display:grid; grid-template-columns:1.3fr .7fr; gap:60px; }
+    .prose { color:#53657a; }
+    .prose p + p { margin-top:17px; }
+    .personality { background:var(--pale); border-radius:var(--round); padding:27px; }
+    .personality h3 { font-size:1.15rem; margin-bottom:15px; }
+    .personality p { font-size:.94rem; color:#52677e; }
+    .tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; }
+    .tag { padding:4px 10px; color:#365a84; background:#f3f7fd; border:1px solid #dce7f5; border-radius:6px; font-size:.78rem; }
+    .projects { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .project { display:flex; flex-direction:column; overflow:hidden; border:1px solid var(--line); border-radius:var(--round); background:var(--white); }
+    .project-banner { min-height:145px; padding:24px; display:flex; flex-direction:column; justify-content:space-between; gap:18px; background:#e8f0fc; }
+    .project-banner.dji { background:#e9f0f1; }
+    .project-banner.operations { background:#f1efea; }
+    .project-banner p { font-size:.79rem; color:#5b708b; font-weight:700; letter-spacing:.02em; }
+    .project-banner strong { font-size:1.4rem; line-height:1.35; letter-spacing:-.03em; color:#355779; }
+    .project-body { display:flex; flex-direction:column; align-items:flex-start; padding:25px; flex:1; }
+    .project-type { font-size:.8rem; color:var(--blue); font-weight:750; margin-bottom:11px; }
+    .project h3 { font-size:1.25rem; }
+    .project-description { margin-top:14px; color:var(--muted); font-size:.93rem; }
+    .project-role { margin-block:18px 20px; padding-top:14px; border-top:1px solid var(--line); font-size:.82rem; color:#64748a; width:100%; }
+    .detail { width:100%; min-height:45px; margin-top:auto; border:1px solid #cbd8e8; border-radius:9px; background:transparent; color:var(--blue); font-size:.88rem; font-weight:750; }
+    .detail:hover { border-color:var(--blue); background:var(--pale); }
+    .skills { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+    .skill { border-top:2px solid #8ba9ce; padding-top:24px; }
+    .skill h3 { font-size:1.14rem; margin-bottom:12px; }
+    .skill p { color:var(--muted); font-size:.94rem; }
+    .skill small { display:block; margin-top:15px; color:var(--blue); font-size:.82rem; }
+    .activity-list { margin:0; }
+    .activity { display:grid; grid-template-columns:190px 1fr; gap:30px; padding-block:24px; border-top:1px solid var(--line); }
+    .activity dt { color:var(--blue); font-size:.88rem; font-weight:750; }
+    .activity dd { margin:0; }
+    .activity h3 { font-size:1.1rem; margin-bottom:7px; }
+    .activity p { color:var(--muted); font-size:.94rem; }
+    .interest-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .interest { padding:27px; background:var(--white); border:1px solid var(--line); border-radius:17px; }
+    .interest h3 { font-size:1.2rem; margin-bottom:12px; }
+    .interest p { color:var(--muted); font-size:.94rem; }
+    .future { display:grid; grid-template-columns:.85fr 1.15fr; gap:50px; background:var(--pale); padding:39px; border-radius:24px; }
+    .future h2 { font-size:2rem; margin-top:13px; }
+    .future > div > p:last-child { margin-top:18px; color:#566d86; font-size:.96rem; }
+    .future-list { margin:0; padding:0; list-style:none; }
+    .future-list li { padding-block:17px; border-bottom:1px solid #cfdded; }
+    .future-list li:first-child { padding-top:0; }
+    .future-list li:last-child { padding-bottom:0; border:0; }
+    .future-list h3 { font-size:1.05rem; margin-bottom:6px; }
+    .future-list p { color:#5b7088; font-size:.92rem; }
+    .contact { padding-block:48px; display:flex; justify-content:space-between; align-items:center; gap:25px; border-top:1px solid var(--line); }
+    .contact h2 { font-size:1.65rem; margin-bottom:8px; }
+    .contact p { color:var(--muted); font-size:.91rem; }
+    .private { border:1px solid #c8d6e6; padding:7px 15px; border-radius:999px; color:#566e89; white-space:nowrap; font-size:.84rem; }
+    footer { padding-block:24px 35px; border-top:1px solid var(--line); color:var(--muted); font-size:.81rem; display:flex; justify-content:space-between; gap:15px; flex-wrap:wrap; }
+    footer a { text-decoration:underline; text-underline-offset:4px; }
+    dialog { width:min(750px,calc(100% - 28px)); max-height:86vh; max-height:86dvh; padding:0; border:1px solid var(--line); border-radius:20px; background:var(--white); color:var(--ink); box-shadow:0 25px 90px #20364b33; overflow:auto; }
+    dialog::backdrop { background:#20364bad; }
+    .dialog-top { position:sticky; top:0; display:flex; align-items:center; justify-content:space-between; gap:20px; padding:16px 27px; background:var(--white); border-bottom:1px solid var(--line); }
+    .dialog-top p { color:var(--muted); font-size:.84rem; }
+    .close { min-height:42px; padding:7px 15px; border:1px solid #c5d3e4; border-radius:8px; background:var(--white); color:var(--blue); font-size:.86rem; }
+    .dialog-content { padding:27px 32px 35px; }
+    .dialog-content h2 { font-size:1.75rem; margin-bottom:18px; }
+    .dialog-content h3 { font-size:1.06rem; margin:24px 0 9px; }
+    .dialog-content p,.dialog-content li { color:#55677b; font-size:.95rem; }
+    .dialog-content ul { margin:9px 0 0; padding-left:20px; }
+    .dialog-content li + li { margin-top:10px; }
+    .comparison { display:grid; grid-template-columns:1fr 1fr; gap:15px; margin-top:18px; }
+    .comparison div { background:var(--bg); border:1px solid var(--line); border-radius:13px; padding:19px; }
+    .comparison h3 { margin:0 0 10px; }
+    .my-role { background:var(--pale); padding:19px; border-radius:13px; margin-top:25px; }
+    .my-role h3 { margin:0 0 8px; }
+    .result { font-size:.85rem!important; margin-top:17px; color:#6b7e92!important; }
+    @media (max-width:960px) {
+      .navigation { gap:18px; }
+      .brand { font-size:.95rem; }
+      .nav-links { gap:8px 16px; }
+      .hero { gap:35px; }
+      .projects { grid-template-columns:1fr; }
+      .project { display:grid; grid-template-columns:235px 1fr; }
+      .project-banner { min-height:255px; }
+      .project-body { padding:26px; }
+      .project-role { margin-bottom:17px; }
+      .about { gap:35px; }
+      .future { gap:30px; padding:30px; }
+    }
+    @media (max-width:680px) {
+      html { scroll-padding-top:145px; }
+      .container { width:calc(100% - 32px); }
+      .navigation { display:block; min-height:auto; padding-block:13px 8px; }
+      .brand { font-size:1rem; }
+      .nav-links { margin-top:6px; gap:2px 16px; font-size:.8rem; }
+      .hero { grid-template-columns:1fr; padding-block:43px 50px; gap:34px; min-height:auto; }
+      h1 { font-size:clamp(2.2rem,8.7vw,3.4rem); }
+      .hero-copy { font-size:1rem; }
+      .profile { padding:25px; }
+      .profile h2 { font-size:1.35rem; }
+      .profile dl { margin-top:20px; }
+      .initials { width:54px; height:54px; margin-bottom:17px; font-size:1.15rem; }
+      .section { padding-block:52px; }
+      .about,.skills,.interest-grid,.future { grid-template-columns:1fr; }
+      .heading h2 { font-size:1.9rem; }
+      .project { display:flex; }
+      .project-banner { min-height:145px; padding:24px; }
+      .project-body { padding:24px; }
+      .skills { gap:30px; }
+      .activity { grid-template-columns:1fr; gap:9px; padding-block:20px; }
+      .future { padding:27px 23px; gap:28px; }
+      .future h2 { font-size:1.8rem; }
+      .contact { align-items:flex-start; }
+      .dialog-content { padding:24px 22px 30px; }
+      .dialog-content h2 { font-size:1.45rem; }
+      .dialog-top { padding:13px 20px; }
+      .comparison { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 바로가기</a>
+  <header>
+    <nav class="navigation container" aria-label="주요 메뉴">
+      <a class="brand" href="#home">CHEN <span>XUANLIN</span></a>
+      <ul class="nav-links">
+        <li><a href="#about">소개</a></li>
+        <li><a href="#projects">프로젝트</a></li>
+        <li><a href="#skills">역량</a></li>
+        <li><a href="#activities">학습 활동</a></li>
+        <li><a href="#interests">관심 분야</a></li>
+        <li><a href="#future">진학 계획</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero container" id="home" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">가톨릭대학교 · 경영학</p>
+        <h1 id="hero-title">함께 배우고,<br>차분하게 정리합니다.</h1>
+        <p class="hero-copy">안녕하세요, CHEN XUANLIN입니다.<br>플랫폼과 기업의 경영을 배우며, 팀 발표와 개인 보고서로 생각을 정리하고 있습니다. 앞으로 한국에서 국제무역 관련 분야의 공부를 이어가고 싶습니다.</p>
+        <div class="buttons"><a class="button" href="#projects">프로젝트 보기</a><a class="button secondary" href="#about">나의 이야기</a></div>
+        <p class="hero-note">경영학 학습 · 운동과 독서 · 국제무역에 대한 관심</p>
+      </div>
+      <aside class="profile" aria-label="기본 정보">
+        <div class="initials" aria-hidden="true">CX</div>
+        <h2>CHEN XUANLIN</h2><p>경영학을 공부하는 학생</p>
+        <dl><div><dt>학교</dt><dd>가톨릭대학교</dd></div><div><dt>전공</dt><dd>경영학</dd></div><div><dt>관심</dt><dd>국제무역 · 기업의 국제경영</dd></div><div><dt>다음 목표</dt><dd>한국 대학원 석사과정 진학</dd></div></dl>
+      </aside>
+    </section>
+
+    <section class="section container" id="about" aria-labelledby="about-title">
+      <div class="heading"><p class="eyebrow">나의 소개</p><h2 id="about-title">낙관적인 태도와<br>차분하게 생각하는 시간.</h2></div>
+      <div class="about"><div class="prose"><p>저는 가톨릭대학교에서 경영학을 공부하는 CHEN XUANLIN입니다. 수업에서 만나는 개념을 실제 기업과 플랫폼의 사례에 연결하며 공부하고 있습니다.</p><p>팀 프로젝트에서는 자료를 찾고 PPT를 제작하며 발표에 참여했습니다. 개인 과제로는 DJI의 국제경영 활동을 분석한 보고서와 생산관리 수업의 다큐멘터리 감상 과제를 작성했습니다. 서로 다른 방식의 과제를 통해 정보를 정리하고 생각을 전달하는 경험을 쌓았습니다.</p><p>평소에는 여러 운동을 즐기고 철학 관련 책을 읽는 것을 좋아합니다. 영양학에도 관심이 있으며, 다양한 관점을 접하고 일상과 연결해 생각해보고자 합니다.</p></div><aside class="personality"><h3>나를 표현하는 세 가지</h3><p>유머를 좋아하고 낙관적인 편입니다. 사람들과 자연스럽게 소통하면서도, 생각을 정리할 때는 차분한 태도를 가지려 합니다.</p><div class="tags"><span class="tag">유머</span><span class="tag">낙관적인 태도</span><span class="tag">차분함</span></div></aside></div>
+    </section>
+
+    <section class="section container" id="projects" aria-labelledby="projects-title">
+      <div class="heading"><p class="eyebrow">수업 프로젝트</p><h2 id="projects-title">발표와 보고서로 남긴 배움.</h2><p>플랫폼 정보시스템, 기업의 국제경영, 생산 방식의 차이를 다룬 세 가지 과제입니다. 상세 보기에서 내용과 개인 역할을 확인할 수 있습니다.</p></div>
+      <div class="projects">
+        <article class="project"><div class="project-banner"><p>경영정보론 · 플랫폼 비교</p><strong>Douyin<br>× Xiaohongshu</strong></div><div class="project-body"><p class="project-type">팀 프로젝트</p><h3>도우인과 샤오홍슈의<br>플랫폼 정보시스템 비교</h3><p class="project-description">플랫폼의 포지셔닝, 콘텐츠 유통 방식, 비즈니스 모델과 성장 과제를 비교했습니다. MIS 관점에서 트래픽 효율과 신뢰 기반 의사결정이라는 서로 다른 접근을 살펴봤습니다.</p><p class="project-role">나의 역할 · 자료 검색, PPT 제작, 발표</p><button class="detail" type="button" data-dialog="platform-dialog" aria-haspopup="dialog" aria-controls="platform-dialog" aria-label="도우인과 샤오홍슈 프로젝트 상세 보기">상세 보기</button></div></article>
+        <article class="project"><div class="project-banner dji"><p>국제경영 · 기업 사례</p><strong>DJI<br>글로벌 경영 분석</strong></div><div class="project-body"><p class="project-type">개인 보고서</p><h3>DJI의 국제경영 활동과<br>시장 진입 방식</h3><p class="project-description">DJI의 수출 중심 시장 진입을 규모경제와 입지경제의 관점에서 분석했습니다. 정치·법률 환경의 위험과 농업용 드론 사업을 함께 검토하고 개인적인 제언을 정리했습니다.</p><p class="project-role">나의 역할 · 개인 보고서 작성</p><button class="detail" type="button" data-dialog="dji-dialog" aria-haspopup="dialog" aria-controls="dji-dialog" aria-label="DJI 국제경영 프로젝트 상세 보기">상세 보기</button></div></article>
+        <article class="project"><div class="project-banner operations"><p>생산관리 · 다큐멘터리 과제</p><strong>맞춤형 생산<br>× 전통 수공업</strong></div><div class="project-body"><p class="project-type">개인 감상 과제</p><h3>《这货哪来的》에서 본<br>두 가지 생산 방식</h3><p class="project-description">트럭용 매트리스와 포산 사자춤 머리 장식 사례를 비교했습니다. 축적된 규격 데이터에 기반한 주문 대응과 숙련된 수작업의 차별화를 생산관리 개념으로 정리했습니다.</p><p class="project-role">나의 역할 · 개인 감상 및 분석 과제 작성</p><button class="detail" type="button" data-dialog="operations-dialog" aria-haspopup="dialog" aria-controls="operations-dialog" aria-label="생산관리 감상 과제 상세 보기">상세 보기</button></div></article>
+      </div>
+    </section>
+
+    <section class="section container" id="skills" aria-labelledby="skills-title">
+      <div class="heading"><p class="eyebrow">경험으로 설명하는 역량</p><h2 id="skills-title">정보를 찾고, 정리하고, 전달하기.</h2><p>실제 수업에서 맡았던 작업을 바탕으로 학습 역량을 소개합니다.</p></div>
+      <div class="skills"><article class="skill"><h3>자료 검색과 정리</h3><p>도우인과 샤오홍슈 프로젝트에서 관련 정보를 검색하고 발표에 사용할 내용을 정리하는 작업에 참여했습니다.</p><small>관련 경험 · SNS 팀 프로젝트</small></article><article class="skill"><h3>PowerPoint와 수업 발표</h3><p>팀 프로젝트의 발표용 PPT를 제작하고, 수업에서 분석 내용을 구두로 전달했습니다.</p><small>관련 경험 · PPT 제작 및 발표</small></article><article class="skill"><h3>개인 보고서 작성</h3><p>DJI의 국제경영 활동을 수업 개념과 연결하고, 자신의 평가와 제언을 담은 개인 보고서를 작성했습니다.</p><small>관련 경험 · 국제경영 개인 보고서</small></article></div>
+    </section>
+
+    <section class="section container" id="activities" aria-labelledby="activities-title">
+      <div class="heading"><p class="eyebrow">학습 활동</p><h2 id="activities-title">여러 방식으로 참여한 수업.</h2></div>
+      <dl class="activity-list"><div class="activity"><dt>팀 기반 학습</dt><dd><h3>플랫폼 비교 프로젝트와 발표</h3><p>자료 검색, PPT 제작과 발표를 맡아 팀의 분석 내용을 전달했습니다.</p></dd></div><div class="activity"><dt>독립적인 글쓰기</dt><dd><h3>국제경영 사례 보고서</h3><p>기업의 시장 진입 방식과 경영 환경을 분석하고 개인적인 의견을 보고서로 정리했습니다.</p></dd></div><div class="activity"><dt>수업과 일상의 연결</dt><dd><h3>다큐멘터리 기반 생산관리 과제</h3><p>서로 다른 제품의 제작 과정을 보며 주문 대응, 생산 기간과 경쟁 우위의 차이를 생각했습니다.</p></dd></div></dl>
+    </section>
+
+    <section class="section container" id="interests" aria-labelledby="interests-title">
+      <div class="heading"><p class="eyebrow">개인적인 관심</p><h2 id="interests-title">운동하고, 읽고, 궁금해합니다.</h2></div>
+      <div class="interest-grid"><article class="interest"><h3>다양한 운동</h3><p>여러 운동을 즐기며 몸을 움직이는 활동에 관심이 있습니다.</p></article><article class="interest"><h3>철학 관련 독서</h3><p>철학과 관련된 책을 읽고, 서로 다른 관점과 생각을 접하는 것을 좋아합니다.</p></article><article class="interest"><h3>영양학</h3><p>음식과 영양, 건강한 일상에 관한 주제를 알아가는 데 관심이 있습니다.</p></article></div>
+    </section>
+
+    <section class="section container" id="future" aria-labelledby="future-title">
+      <div class="future"><div><p class="eyebrow">앞으로의 진학 계획</p><h2 id="future-title">한국에서 이어갈<br>국제무역 분야의 공부.</h2><p>현재의 경영학 공부를 바탕으로 한국에서 석사과정에 진학하고, 국제무역 관련 분야를 더 깊이 배우는 것이 목표입니다.</p></div><ul class="future-list"><li><h3>관심 분야 넓히기</h3><p>국제무역, 국경을 넘는 비즈니스와 기업의 국제경영에 대한 이해를 넓혀가고자 합니다.</p></li><li><h3>전문 지식과 분석 경험 쌓기</h3><p>경영학의 기초를 다지고, 수업 프로젝트와 사례 분석을 통해 자신의 생각을 글과 발표로 표현하는 경험을 이어갈 계획입니다.</p></li><li><h3>구체적인 연구 방향 찾기</h3><p>관련 문헌과 대학원의 연구 분야를 살펴보며 관심 있는 주제를 구체화하고, 진학을 준비해가고자 합니다.</p></li></ul></div>
+    </section>
+    <section class="contact container" id="contact" aria-labelledby="contact-title"><div><h2 id="contact-title">연락처</h2><p>현재 개인 연락처는 공개하지 않습니다.</p></div><span class="private">비공개</span></section>
+  </main>
+  <footer class="container"><p>© 2026 CHEN XUANLIN · 가톨릭대학교 경영학 포트폴리오</p><a href="#home">맨 위로</a></footer>
+
+  <dialog id="platform-dialog" aria-labelledby="platform-title"><div class="dialog-top"><p>경영정보론 · 팀 프로젝트</p><button class="close" type="button">닫기</button></div><div class="dialog-content"><h2 id="platform-title">도우인과 샤오홍슈의<br>플랫폼 정보시스템 비교</h2><p>두 플랫폼이 사용자, 창작자, 판매자와 광고주를 어떻게 연결하는지 비교한 수업 프로젝트입니다. 경영정보시스템(MIS)의 관점에서 플랫폼의 설계와 비즈니스 모델을 살펴봤습니다.</p><h3>연구의 구성</h3><ul><li>플랫폼의 포지셔닝과 목표 사용자</li><li>콘텐츠 생태계와 유통 메커니즘</li><li>비즈니스 모델과 수익 구조</li><li>핵심 강점과 직면한 과제</li><li>미래 발전 방향과 수업의 시사점</li></ul><h3>적용한 이론</h3><p>다면시장, 데이터 네트워크 효과, 알고리즘 관리와 플랫폼 거버넌스를 분석의 관점으로 활용했습니다. 데이터가 콘텐츠 유통과 상업적 전환에 연결되는 방식에 주목했습니다.</p><div class="comparison"><div><h3>도우인</h3><p>프로젝트에서는 알고리즘 추천과 트래픽 효율에 초점을 맞춰 콘텐츠 유통과 비즈니스 연결 방식을 정리했습니다.</p></div><div><h3>샤오홍슈</h3><p>프로젝트에서는 커뮤니티의 유용한 정보와 신뢰가 사용자 선택과 소비 의사결정을 돕는 방식에 주목했습니다.</p></div></div><h3>프로젝트의 핵심 결론</h3><p>팀은 두 플랫폼의 차이를 단순한 기능 차이보다 데이터 피드백 구조가 지향하는 목표의 차이로 해석했습니다. 사용자, 콘텐츠, 상품과 서비스를 연결하는 정보시스템 설계가 플랫폼 경쟁에 갖는 의미를 정리했습니다.</p><div class="my-role"><h3>내가 맡은 일</h3><p>관련 정보 검색과 정리, 발표용 PPT 제작에 참여하고 수업에서 발표했습니다.</p></div><p class="result">결과물: 도우인과 샤오홍슈를 비교한 팀 발표 자료와 수업 발표.</p></div></dialog>
+
+  <dialog id="dji-dialog" aria-labelledby="dji-title"><div class="dialog-top"><p>국제경영 · 개인 보고서</p><button class="close" type="button">닫기</button></div><div class="dialog-content"><h2 id="dji-title">DJI의 국제경영 활동 분석</h2><p>기업의 해외 진출을 시장 규모뿐 아니라 진입 방식과 경영 환경의 관계로 살펴본 개인 보고서입니다.</p><h3>국제경영과 시장 진입 방식</h3><p>보고서는 높은 연구개발 투자를 글로벌 판매와 연결하는 규모경제의 논리를 다뤘습니다. 또한 생산과 공급망의 입지, 제품의 특성과 운송 조건을 함께 고려해 수출 중심 진입 방식을 분석했습니다.</p><h3>정치·법률 환경과 사업 구성</h3><p>해외시장에 대한 의존과 수출 방식이 정치·법률 환경 변화에 노출되는 문제를 검토했습니다. 이어 농업용 드론의 활용 장면과 시장별 대응을 살펴보며 제품 표준화와 현지 적응이라는 수업 주제를 연결했습니다.</p><h3>개인적인 평가와 제언</h3><ul><li>수출 방식의 장점과 위험을 함께 검토했습니다.</li><li>기술 허가와 현지 협력의 가능성을 수업의 진입 방식 개념으로 논의했습니다.</li><li>사업과 시장의 분산, 제품 개발 단계에서의 규제 검토를 제언으로 정리했습니다.</li></ul><div class="my-role"><h3>내가 맡은 일</h3><p>개인 과제로 보고서를 작성했습니다. 기업 개요, 시장 진입 방식, 경영 환경 분석과 개인 평가를 하나의 글로 구성했습니다.</p></div><p class="result">결과물: 《大疆创新国际经营活动分析》 개인 보고서. 제언은 수업 과제에서 제시한 분석 의견입니다.</p></div></dialog>
+
+  <dialog id="operations-dialog" aria-labelledby="operations-title"><div class="dialog-top"><p>생산관리 · 개인 감상 과제</p><button class="close" type="button">닫기</button></div><div class="dialog-content"><h2 id="operations-title">《这货哪来的》에서 본<br>두 가지 생산과 경쟁의 방식</h2><p>트럭용 매트리스와 포산 사자춤 머리 장식의 제작 사례를 보고 생산 방식과 경쟁 우위의 차이를 비교한 개인 과제입니다.</p><div class="comparison"><div><h3>트럭용 매트리스</h3><p>과제에서는 차종별 적재 공간의 규격을 장기간 측정해 축적한 데이터에 주목했습니다. 이 정보로 주문에 맞는 제품을 빠르게 대응하고 개인의 선호에 따라 조정하는 방식을 살펴봤습니다.</p></div><div><h3>포산 사자춤 머리 장식</h3><p>여러 수작업 공정과 숙련이 필요한 전통 제작 방식을 다뤘습니다. 생산량과 속도의 제약이 있는 한편, 기술의 희소성과 문화적 가치가 차별화로 이어지는 점에 주목했습니다.</p></div></div><h3>생산관리 수업과의 연결</h3><ul><li><strong>주문 대응:</strong> 축적된 규격 데이터와 고객의 사용 장면을 활용한 맞춤형 생산</li><li><strong>생산 과정:</strong> 수작업 공정, 제작 기간과 표준화의 한계</li><li><strong>경쟁 우위:</strong> 빠른 적합성 제공과 숙련 기반의 차별화라는 서로 다른 경로</li></ul><h3>과제에서 정리한 시사점</h3><p>동일한 생산 방식이 모든 제품에 적합한 것은 아니라는 관점으로 두 사례를 비교했습니다. 고객이 중요하게 여기는 가치와 제품의 특성이 생산 운영의 선택에 연결된다는 점을 정리했습니다.</p><div class="my-role"><h3>내가 맡은 일</h3><p>개인 감상 과제를 작성하고, 두 사례를 생산관리 관점에서 비교한 자신의 해석을 정리했습니다.</p></div><p class="result">결과물: 다큐멘터리 사례를 생산관리 개념과 연결한 개인 감상 과제.</p></div></dialog>
+  <script>
+    (() => {
+      document.querySelectorAll('[data-dialog]').forEach(button => {
+        button.addEventListener('click', () => {
+          const dialog = document.getElementById(button.dataset.dialog);
+          if (!dialog || dialog.open) return;
+          dialog.showModal();
+          document.body.classList.add('modal-open');
+        });
+      });
+      document.querySelectorAll('dialog').forEach(dialog => {
+        dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+        dialog.addEventListener('click', event => {
+          const rect = dialog.getBoundingClientRect();
+          if (event.target === dialog && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)) dialog.close();
+        });
+        dialog.addEventListener('close', () => document.body.classList.remove('modal-open'));
+      });
+    })();
+  </script>
+</body>
+</html>
